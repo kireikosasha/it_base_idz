@@ -10,7 +10,11 @@ internal sealed class ObserverPresenter : Presenter<IObserverView>, INotificatio
     private readonly List<string> _messages = new();
     private IObserverView? _view;
 
-    public ObserverPresenter(Texts texts) : base(texts) => _document.Attach(new SurnameObserver(this));
+    public ObserverPresenter(Texts texts) : base(texts)
+    {
+        _document.Attach(new SurnameObserver(this));
+        _document.Attach(new AutoSaveObserver(this));
+    }
 
     public override void Attach(IObserverView view)
     {
