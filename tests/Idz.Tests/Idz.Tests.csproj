@@ -19,6 +19,6 @@
     <ProjectReference Include="..\..\src\Idz.Core\Idz.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="TestData\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="TestData\*.*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
