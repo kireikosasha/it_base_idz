@@ -22,6 +22,7 @@ internal static class Bootstrap
         .AddSingleton<NewsPresenter>()
         .AddSingleton<LogPresenter>()
         .AddSingleton<SingletonPresenter>()
+        .AddSingleton<ObserverPresenter>()
         .AddSingleton<MainForm>()
         .BuildServiceProvider();
 

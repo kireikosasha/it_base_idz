@@ -3,7 +3,7 @@ using Idz.Core.Files;
 
 namespace Idz.App.Views;
 
-internal sealed class MainForm : Form, IEditorView, ISearchView, INewsView, ILogView, ISingletonView
+internal sealed class MainForm : Form, IEditorView, ISearchView, INewsView, ILogView, ISingletonView, IObserverView
 {
     private readonly Texts _texts;
     private readonly TextBox _editor = new() { Dock = DockStyle.Fill, Multiline = true, AcceptsTab = true, WordWrap = false, ScrollBars = ScrollBars.Both };
@@ -17,7 +17,7 @@ internal sealed class MainForm : Form, IEditorView, ISearchView, INewsView, ILog
     private string _lastText = string.Empty;
     private bool _tracking = true;
 
-    public MainForm(EditorPresenter editor, SearchPresenter search, NewsPresenter news, LogPresenter log, SingletonPresenter singleton, Texts texts)
+    public MainForm(EditorPresenter editor, SearchPresenter search, NewsPresenter news, LogPresenter log, SingletonPresenter singleton, ObserverPresenter observers, Texts texts)
     {
         _texts = texts;
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -48,6 +48,7 @@ internal sealed class MainForm : Form, IEditorView, ISearchView, INewsView, ILog
         news.Attach(this);
         log.Attach(this);
         singleton.Attach(this);
+        observers.Attach(this);
     }
 
     public event Action? NewRequested;
