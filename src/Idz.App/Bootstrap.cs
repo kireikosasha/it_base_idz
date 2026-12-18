@@ -13,7 +13,6 @@ internal static class Bootstrap
     public static ServiceProvider Build() => new ServiceCollection()
         .AddSingleton(Texts.Load())
         .AddSingleton(CreateHttpClient())
-        .AddSingleton<ITextFileReader, TextFileReader>()
         .AddSingleton<ITextAnalyzer, TextAnalyzer>()
         .AddSingleton<IWhitespaceCleaner, WhitespaceCleaner>()
         .AddSingleton<ITextSearch, TextSearch>()

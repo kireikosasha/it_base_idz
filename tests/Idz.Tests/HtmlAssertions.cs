@@ -1,12 +1,13 @@
 using System.Text;
 using HtmlAgilityPack;
-using Idz.Core.Documents;
+using Idz.Core.Files;
+using Idz.Core.Formats;
 
 namespace Idz.Tests;
 
 internal static class HtmlAssertions
 {
-    public static string Save(DocumentSaver saver, Document document)
+    public static string Save(DocumentSaver saver, TextDocument document)
     {
         using var stream = new MemoryStream();
         saver.Write(stream, document);

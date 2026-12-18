@@ -1,5 +1,6 @@
 using HtmlAgilityPack;
-using Idz.Core.Documents;
+using Idz.Core.Files;
+using Idz.Core.Formats;
 using static Idz.Tests.HtmlAssertions;
 
 namespace Idz.Tests;
@@ -86,7 +87,7 @@ public sealed class HTMLSaverTests
     {
         // Arrange
         var line = "<script>alert('x')</script> & <b>жирний</b>";
-        var document = new HTMLDocument("<title>", new[] { line });
+        var document = TextDocument.Of("<title>.html", new[] { line });
 
         // Act
         var html = Parse(Save(_saver, document));
